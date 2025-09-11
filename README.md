@@ -214,9 +214,9 @@
 ---
 
 
-## **ساخت یک وبلاگ ساده با جم‌استک**
+## **ساخت یک وبلاگ ساده با JAMstack**
 
-این آزمایشگاه یک راهنمای گام به گام برای ساخت یک وبلاگ کاربردی و شیک با استفاده از **Eleventy**، یک مولد سایت استاتیک ساده و قدرتمند، ارائه می‌دهد.
+این بخش یک راهنمای گام به گام برای ساخت یک وبلاگ کاربردی با استفاده از **Eleventy**، یک تولید کننده سایت استاتیک ساده و قدرتمند، ارائه می‌دهد.
  
 <div dir="rtl" style="text-align: right;">
   <b>Eleventy (11ty) چیست؟</b>
@@ -227,38 +227,38 @@
 
 
 <div dir="rtl">
-Eleventy یک مولد سایت استاتیک مدرن است. آن را به عنوان یک کامپایلر برای وب در نظر بگیرید؛ محتوای شما (مانند فایل‌های Markdown) و قالب‌های شما (طرح‌بندی‌ها) را گرفته، آن‌ها را با هم ترکیب می‌کند و یک وب‌سایت کامل متشکل از فایل‌های ساده HTML، CSS و جاوااسکریپت تولید می‌کند. ما آن را به دلیل سادگی، انعطاف‌پذیری و عملکرد عالی‌اش برای این آزمایشگاه انتخاب کرده‌ایم.
+Eleventy یک تولید کننده سایت استاتیک مدرن است. آن را می‌توانیم به عنوان یک کامپایلر برای وب در نظر بگیریم؛ محتوا  (مانند فایل‌های Markdown) و قالب‌ها (طرح‌بندی‌ها) را گرفته، آن‌ها را با هم ترکیب می‌کند و یک وب‌سایت کامل متشکل از فایل‌های ساده HTML، CSS و جاوااسکریپت تولید می‌کند. 
 </div>
 
 
 
 **مرحله ۱: پیش‌نیازها**
-اطمینان حاصل کنید که موارد زیر روی کامپیوتر شما نصب شده باشد:
+اطمینان حاصل می‌کنیم که موارد زیر نصب شده باشد:
 
   <ul dir="rtl" style="text-align: right; list-style-position: inside;">
-  <li><b>Node.js و npm:</b> از <a href="https://nodejs.org">nodejs.org</a> دانلود و نصب کنید.</li>
+  <li><b>Node.js و npm:</b> از <a href="https://nodejs.org">nodejs.org</a> دانلود و نصب می‌کتیم.</li>
 </ul>
 
-  * **ویرایشگر کد:** **Visual Studio Code** یک گزینه رایگان عالی است.
+  * **ویرایشگر کد:** **Visual Studio Code** یک گزینه خوب است.
 
 **مرحله ۲: راه‌اندازی پروژه**
-ترمینال یا خط فرمان خود را باز کرده و این دستورات را دنبال کنید.
+ترمینال را باز کرده و این دستورات را دنبال می‌کنیم.
 
-پوشه پروژه را ایجاد کرده و وارد آن شوید:
+پوشه پروژه را ایجاد کرده و وارد آن می‌شویم:
 
 ```bash
 mkdir my-jamstack-blog
 cd my-jamstack-blog
 ```
 
-یک پروژه Node.js راه‌اندازی کنید:
+یک پروژه Node.js راه‌اندازی می‌کنیم:
 
 ```bash
 npm init -y
 ```
 
 <div dir="rtl" style="text-align: right;">
-  <b>Eleventy را نصب کنید:</b>
+  <b>Eleventy را نصب می‌کتیم:</b>
 </div>
 
 
@@ -266,7 +266,7 @@ npm init -y
 npm install --save-dev @11ty/eleventy
 ```
 
-پوشه‌ها و فایل‌های لازم را ایجاد کنید. ساختار پروژه شما باید به این شکل باشد:
+پوشه‌ها و فایل‌های لازم را ایجاد می‌کتیم. ساختار پروژه باید به این شکل باشد:
 
 ```
 my-jamstack-blog/
@@ -283,15 +283,15 @@ my-jamstack-blog/
 ```
 
 **مرحله ۳: ایجاد فایل پیکربندی Eleventy**
-فایلی به نام `.eleventy.js` در ریشه پروژه خود ایجاد کنید.
+فایلی به نام `.eleventy.js` در ریشه پروژه خود ایجاد می‌کنیم.
 
 ```javascript
 // .eleventy.js
 module.exports = function(eleventyConfig) {
-  // پوشه css را به خروجی منتقل کن
+  // پوشه css را به خروجی منتقل می‌کنیم
   eleventyConfig.addPassthroughCopy("css");
 
-  // دایرکتوری‌های ورودی و خروجی را پیکربندی کن
+  // دایرکتوری‌های ورودی و خروجی را پیکربندی می‌کنیم
   return {
     dir: {
       input: ".",
@@ -303,43 +303,43 @@ module.exports = function(eleventyConfig) {
 ```
 
 **مرحله ۴: ایجاد محتوا با Markdown**
-دو پست وبلاگ داخل پوشه `posts/` ایجاد کنید.
+دو پست وبلاگ داخل پوشه `posts/` ایجاد می‌کنیم.
 `posts/first-post.md`:
 
 ```markdown
 ---
-title: "اولین پست جم‌استک من"
+title: "My First JAMstack Post"
 date: 2025-09-11
-author: "آلکس دا"
+author: "Fatemeh Khojasteh"
 layout: "post.njk"
 tags: post
 ---
 
-سلام دنیا! این اولین پست من در وبلاگ جدید **جم‌استک** من است. این وبلاگ با Eleventy ساخته شده و فوق‌العاده سریع است.
+Hello, world! This is my very first post on my new **JAMstack** blog. It's built with Eleventy and is incredibly fast. Markdown makes writing content a breeze.
 ```
 
 `posts/second-post.md`:
 
 ```markdown
 ---
-title: "چرا سایت‌های استاتیک فوق‌العاده‌اند"
-date: 2025-09-12
-author: "آلکس دا"
+title: "Why Static Sites are Awesome"
+date: 2025-09-11
+author: "Fatemeh Khojasteh"
 layout: "post.njk"
 tags: post
 ---
 
-سایت‌های استاتیک آینده هستند. آن‌ها امن‌تر، سریع‌تر و ارزان‌تر برای میزبانی نسبت به سایت‌های پویای سنتی هستند.
+Static sites are the future. They are more secure, faster, and cheaper to host than traditional dynamic sites. The JAMstack architecture makes building them a joy for developers.
 ```
 
-**مرحله ۵: ساخت طرح‌بندی‌ها و قالب‌ها**
-ما از زبان قالب‌بندی **Nunjucks (.njk)** استفاده خواهیم کرد. Nunjucks شبیه HTML است اما ویژگی‌های اضافی مانند متغیرها و حلقه‌ها را دارد.
+**مرحله ۵: ساخت Layouts و قالب‌ها (Templates)**
+از زبان قالب‌بندی **Nunjucks (.njk)** استفاده خواهیم کرد. Nunjucks شبیه HTML است اما ویژگی‌های اضافی مانند متغیرها و حلقه‌ها را دارد.
 
 طرح‌بندی پایه (`_includes/base.njk`):
 
 ```html
 <!DOCTYPE html>
-<html lang="fa" dir="rtl">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -347,17 +347,17 @@ tags: post
     <link rel="stylesheet" href="/css/style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
 </head>
 <body>
     <header>
-        <h1>وبلاگ جم‌استک من</h1>
+        <h1>My Awesome JAMstack Blog</h1>
     </header>
     <main>
         {{ content | safe }}
     </main>
     <footer>
-        <p>&copy; ۲۰۲۵ وبلاگ من. ساخته شده با Eleventy.</p>
+        <p>&copy; 2025 My Awesome Blog. Built with Eleventy.</p>
     </footer>
 </body>
 </html>
@@ -368,13 +368,14 @@ tags: post
 ```html
 ---
 layout: "base.njk"
-title: "خانه"
+title: "Home"
 ---
+
 <div class="post-list">
     {% for post in collections.post %}
         <a href="{{ post.url }}" class="post-card">
             <h2>{{ post.data.title }}</h2>
-            <p class="post-meta">توسط {{ post.data.author }} در {{ post.date.toLocaleDateString('fa-IR') }}</p>
+            <p class="post-meta">By {{ post.data.author }} on {{ post.date.toDateString() }}</p>
         </a>
     {% endfor %}
 </div>
@@ -386,13 +387,14 @@ title: "خانه"
 ---
 layout: "base.njk"
 ---
+
 <article class="post">
     <h2>{{ title }}</h2>
-    <p class="post-meta">توسط {{ author }} در {{ date.toLocaleDateString('fa-IR') }}</p>
+    <p class="post-meta">By {{ author }} on {{ date.toDateString() }}</p>
     <div class="post-content">
         {{ content | safe }}
     </div>
-    <a href="/" class="back-link">&rarr; بازگشت به همه پست‌ها</a>
+    <a href="/" class="back-link">&larr; Back to all posts</a>
 </article>
 ```
 
@@ -400,38 +402,65 @@ layout: "base.njk"
 فایل `css/style.css` را ایجاد کرده و کد زیر را برای ظاهری تمیز و مدرن اضافه کنید.
 
 ```css
-/* css/style.css */
+
 :root {
     --primary-color: #3b82f6;
     --dark-color: #1f2937;
     --light-color: #f9fafb;
     --text-color: #374151;
     --border-color: #e5e7eb;
-    --font-family: 'Vazirmatn', sans-serif; /* فونت فارسی */
+    --font-family: 'Inter', sans-serif;
 }
+
 body {
     font-family: var(--font-family);
     background-color: var(--light-color);
     color: var(--text-color);
-    line-height: 1.7;
+    line-height: 1.6;
     margin: 0;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
 }
+
 main {
     max-width: 800px;
     margin: 2rem auto;
     padding: 0 1rem;
+    width: 100%;
+    box-sizing: border-box;
+    flex-grow: 1;
 }
-/* ... سایر استایل‌ها ... */
+
+h1, h2 {
+    color: var(--dark-color);
+    line-height: 1.2;
+}
+
+/* --- Header & Footer --- */
 header, footer {
     background-color: var(--dark-color);
     color: white;
     text-align: center;
     padding: 1.5rem 1rem;
 }
+
+header h1 {
+    margin: 0;
+    color: white;
+}
+
+footer p {
+    margin: 0;
+    opacity: 0.8;
+}
+
+/* --- Post List & Cards --- */
 .post-list {
     display: grid;
     gap: 1.5rem;
 }
+
 .post-card {
     display: block;
     background-color: white;
@@ -441,22 +470,35 @@ header, footer {
     text-decoration: none;
     transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
+
 .post-card:hover {
     transform: translateY(-5px);
     box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1);
 }
+
 .post-card h2 {
+    margin: 0 0 0.5rem 0;
     color: var(--primary-color);
 }
+
 .post-meta {
     font-size: 0.9rem;
     color: #6b7280;
+    margin: 0;
 }
+
+/* --- Single Post View --- */
 .post {
     background-color: white;
-    padding: 2rem;
+    border: 1px solid var(--border-color);
     border-radius: 8px;
+    padding: 2rem;
 }
+
+.post-content {
+    margin-top: 2rem;
+}
+
 .back-link {
     display: inline-block;
     margin-top: 2rem;
@@ -464,23 +506,27 @@ header, footer {
     text-decoration: none;
     font-weight: bold;
 }
+
+.back-link:hover {
+    text-decoration: underline;
+}
 ```
 
-**مرحله ۷: اجرای محلی سایت**
-به ترمینال خود بازگردید و سرور توسعه Eleventy را اجرا کنید.
+**مرحله ۷: اجرای local سایت**
+در ترمینال سرور توسعه Eleventy را اجرا می‌کنیم.
 
 ```bash
 npx @11ty/eleventy --serve
 ```
 
-مرورگر وب خود را باز کرده و به `http://localhost:8080` بروید. باید وبلاگ جم‌استک زیبای خود را ببینید\!
+مرورگر وب خود را باز کرده و به `http://localhost:8080` می‌رویم.
 
 **مرحله ۸: استقرار در اینترنت**
-برای تکمیل جریان کاری جم‌استک، می‌توانید سایت خود را به صورت رایگان مستقر کنید.
-۱. یک مخزن جدید در **GitHub** ایجاد کرده و کد خود را به آن پوش کنید.
-۲. در **Netlify** یا **Vercel** ثبت‌نام کنید.
-۳. مخزن GitHub خود را به Netlify/Vercel متصل کنید. آن‌ها به طور خودکار تشخیص می‌دهند که این یک سایت Eleventy است، دستور ساخت را اجرا کرده و خروجی (پوشه `_site`) را در CDN جهانی خود مستقر می‌کنند.
-شما اکنون یک وب‌سایت زنده، توزیع‌شده در سطح جهانی و فوق‌العاده سریع دارید\!
+برای تکمیل work flow JAMstack، می‌توانیم سایت خود را به صورت رایگان مستقر کنیم.
+۱. یک مخزن جدید در **GitHub** ایجاد کرده و کد خود را به آن push می‌کنیم.
+۲. در **Netlify** یا **Vercel** ثبت‌نام می‌کنیم.
+۳. مخزن GitHub خود را به Netlify/Vercel متصل می‌کنیم. آن‌ها به طور خودکار تشخیص می‌دهند که این یک سایت Eleventy است، دستور ساخت را اجرا کرده و خروجی (پوشه `_site`) را در CDN جهانی خود مستقر می‌کنند.
+
 
 
 
