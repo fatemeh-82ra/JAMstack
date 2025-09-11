@@ -1,0 +1,13 @@
+---
+layout: "base.njk"
+title: "Home"
+---
+
+<div class="post-list">
+    {% for post in collections.post %}
+        <a href="{{ post.url }}" class="post-card">
+            <h2>{{ post.data.title }}</h2>
+            <p class="post-meta">By {{ post.data.author }} on {{ post.date.toDateString() }}</p>
+        </a>
+    {% endfor %}
+</div>
