@@ -713,20 +713,42 @@ npx @11ty/eleventy --serve
 
 در زیر فهرستی از منابع معتبری که برای اطلاع‌رسانی مفاهیم و تحلیل‌های این گزارش استفاده شده‌اند، آمده است.
 
-* jamstack.org: "What is the Jamstack?"
-    [https://jamstack.org/what-is-jamstack/](https://jamstack.org/what-is-jamstack/)
+* Welcome to the Jamstack
+    https://www.netlify.com/jamstack/
+* What is JAMstack?
+    https://www.cloudflare.com/learning/performance/what-is-jamstack/
+    https://umbraco.com/knowledge-base/jamstack/
+    https://jamstack.org/what-is-jamstack/
 
-* Netlify: "Jamstack vs. WordPress: A Deep Dive"
-    [https://www.netlify.com/jamstack/vs-wordpress/](https://www.netlify.com/jamstack/vs-wordpress/)
+* Jamstack definition
+    https://www.sanity.io/glossary/jamstack
 
-* Vercel: "Incremental Static Regeneration (ISR)"
-    [https://vercel.com/docs/pages/building-your-application/data-fetching/incremental-static-regeneration](https://vercel.com/docs/pages/building-your-application/data-fetching/incremental-static-regeneration)
+* When to use JAMstack and when not to use it?
+    https://www.codewalnut.com/learn/when-to-use-jamstack
 
-* Sanity.io: "What is a Headless CMS?"
-    [https://www.sanity.io/what-is-a-headless-cms](https://www.sanity.io/what-is-a-headless-cms)
+* Getting Started with JAMstack: A Complete Guide
+    https://www.geeksforgeeks.org/blogs/getting-started-with-jamstack-a-complete-guide/#1-choose-a-static-site-generator-ssg
+  
+* New to Jamstack? Everything You Need to Know to Get Started
+    https://snipcart.com/blog/jamstack
 
-* Smashing Magazine: "A Complete Introduction To The Jamstack"
-    [https://www.smashingmagazine.com/2019/11/introduction-jamstack/](https://www.smashingmagazine.com/2019/11/introduction-jamstack/)
+* The Great Unbundling: JAMstack and the Future of the Web
+    https://twosigmaventures.com/blog/article/the-great-unbundling-jamstack-and-the-future-of-the-web/
 
-* Cloudflare: "What is Edge Computing?"
-    [https://www.cloudflare.com/learning/serverless/what-is-edge-computing/](https://www.cloudflare.com/learning/serverless/what-is-edge-computing/)
+* Reducing risk: The rise of enterprise Jamstack
+    https://www.ample.co/blog/reducing-risk-the-rise-of-enterprise-jamstack
+
+* Breaking Barriers Overcoming Obstacles in Jamstack Development
+    https://moldstud.com/articles/p-breaking-barriers-overcoming-obstacles-in-jamstack-development
+
+* How to Build Your First JAMstack Site
+    https://www.jeremymorgan.com/blog/programming/how-to-build-jamstack-site/
+
+* Top Jamstack Frameworks and Tools
+    https://www.azion.com/en/learning/jamstack/top-jamstack-frameworks/
+
+* Eleventy is a simpler static site generator
+    https://www.11ty.dev/
+
+* Incremental Static Regeneration (ISR)
+    https://nextjs.org/docs/14/pages/building-your-application/data-fetching/incremental-static-regeneration
