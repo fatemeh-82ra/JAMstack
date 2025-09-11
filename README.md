@@ -162,6 +162,261 @@
 ---
 
 
+## **ساخت یک وبلاگ ساده با جم‌استک**
+
+این آزمایشگاه یک راهنمای گام به گام برای ساخت یک وبلاگ کاربردی و شیک با استفاده از **Eleventy**، یک مولد سایت استاتیک ساده و قدرتمند، ارائه می‌دهد.
+
+**Eleventy (11ty) چیست؟**
+Eleventy یک مولد سایت استاتیک مدرن است. آن را به عنوان یک کامپایلر برای وب در نظر بگیرید؛ محتوای شما (مانند فایل‌های Markdown) و قالب‌های شما (طرح‌بندی‌ها) را گرفته، آن‌ها را با هم ترکیب می‌کند و یک وب‌سایت کامل متشکل از فایل‌های ساده HTML، CSS و جاوااسکریپت تولید می‌کند. ما آن را به دلیل سادگی، انعطاف‌پذیری و عملکرد عالی‌اش برای این آزمایشگاه انتخاب کرده‌ایم.
+
+**مرحله ۱: پیش‌نیازها**
+اطمینان حاصل کنید که موارد زیر روی کامپیوتر شما نصب شده باشد:
+
+  * **Node.js و npm:** از [nodejs.org](https://nodejs.org) دانلود و نصب کنید.
+  * **ویرایشگر کد:** **Visual Studio Code** یک گزینه رایگان عالی است.
+
+**مرحله ۲: راه‌اندازی پروژه**
+ترمینال یا خط فرمان خود را باز کرده و این دستورات را دنبال کنید.
+
+پوشه پروژه را ایجاد کرده و وارد آن شوید:
+
+```bash
+mkdir my-jamstack-blog
+cd my-jamstack-blog
+```
+
+یک پروژه Node.js راه‌اندازی کنید:
+
+```bash
+npm init -y
+```
+
+Eleventy را نصب کنید:
+
+```bash
+npm install --save-dev @11ty/eleventy
+```
+
+پوشه‌ها و فایل‌های لازم را ایجاد کنید. ساختار پروژه شما باید به این شکل باشد:
+
+```
+my-jamstack-blog/
+├── _includes/
+│   ├── base.njk
+│   └── post.njk
+├── posts/
+│   ├── first-post.md
+│   └── second-post.md
+├── css/
+│   └── style.css
+├── .eleventy.js
+└── index.njk
+```
+
+**مرحله ۳: ایجاد فایل پیکربندی Eleventy**
+فایلی به نام `.eleventy.js` در ریشه پروژه خود ایجاد کنید.
+
+```javascript
+// .eleventy.js
+module.exports = function(eleventyConfig) {
+  // پوشه css را به خروجی منتقل کن
+  eleventyConfig.addPassthroughCopy("css");
+
+  // دایرکتوری‌های ورودی و خروجی را پیکربندی کن
+  return {
+    dir: {
+      input: ".",
+      includes: "_includes",
+      output: "_site",
+    },
+  };
+};
+```
+
+**مرحله ۴: ایجاد محتوا با Markdown**
+دو پست وبلاگ داخل پوشه `posts/` ایجاد کنید.
+`posts/first-post.md`:
+
+```markdown
+---
+title: "اولین پست جم‌استک من"
+date: 2025-09-11
+author: "آلکس دا"
+layout: "post.njk"
+tags: post
+---
+
+سلام دنیا! این اولین پست من در وبلاگ جدید **جم‌استک** من است. این وبلاگ با Eleventy ساخته شده و فوق‌العاده سریع است.
+```
+
+`posts/second-post.md`:
+
+```markdown
+---
+title: "چرا سایت‌های استاتیک فوق‌العاده‌اند"
+date: 2025-09-12
+author: "آلکس دا"
+layout: "post.njk"
+tags: post
+---
+
+سایت‌های استاتیک آینده هستند. آن‌ها امن‌تر، سریع‌تر و ارزان‌تر برای میزبانی نسبت به سایت‌های پویای سنتی هستند.
+```
+
+**مرحله ۵: ساخت طرح‌بندی‌ها و قالب‌ها**
+ما از زبان قالب‌بندی **Nunjucks (.njk)** استفاده خواهیم کرد. Nunjucks شبیه HTML است اما ویژگی‌های اضافی مانند متغیرها و حلقه‌ها را دارد.
+
+طرح‌بندی پایه (`_includes/base.njk`):
+
+```html
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title }}</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <h1>وبلاگ جم‌استک من</h1>
+    </header>
+    <main>
+        {{ content | safe }}
+    </main>
+    <footer>
+        <p>&copy; ۲۰۲۵ وبلاگ من. ساخته شده با Eleventy.</p>
+    </footer>
+</body>
+</html>
+```
+
+صفحه اصلی (`index.njk`):
+
+```html
+---
+layout: "base.njk"
+title: "خانه"
+---
+<div class="post-list">
+    {% for post in collections.post %}
+        <a href="{{ post.url }}" class="post-card">
+            <h2>{{ post.data.title }}</h2>
+            <p class="post-meta">توسط {{ post.data.author }} در {{ post.date.toLocaleDateString('fa-IR') }}</p>
+        </a>
+    {% endfor %}
+</div>
+```
+
+قالب تک پست (`_includes/post.njk`):
+
+```html
+---
+layout: "base.njk"
+---
+<article class="post">
+    <h2>{{ title }}</h2>
+    <p class="post-meta">توسط {{ author }} در {{ date.toLocaleDateString('fa-IR') }}</p>
+    <div class="post-content">
+        {{ content | safe }}
+    </div>
+    <a href="/" class="back-link">&rarr; بازگشت به همه پست‌ها</a>
+</article>
+```
+
+**مرحله ۶: افزودن استایل CSS**
+فایل `css/style.css` را ایجاد کرده و کد زیر را برای ظاهری تمیز و مدرن اضافه کنید.
+
+```css
+/* css/style.css */
+:root {
+    --primary-color: #3b82f6;
+    --dark-color: #1f2937;
+    --light-color: #f9fafb;
+    --text-color: #374151;
+    --border-color: #e5e7eb;
+    --font-family: 'Vazirmatn', sans-serif; /* فونت فارسی */
+}
+body {
+    font-family: var(--font-family);
+    background-color: var(--light-color);
+    color: var(--text-color);
+    line-height: 1.7;
+    margin: 0;
+}
+main {
+    max-width: 800px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+}
+/* ... سایر استایل‌ها ... */
+header, footer {
+    background-color: var(--dark-color);
+    color: white;
+    text-align: center;
+    padding: 1.5rem 1rem;
+}
+.post-list {
+    display: grid;
+    gap: 1.5rem;
+}
+.post-card {
+    display: block;
+    background-color: white;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 1.5rem;
+    text-decoration: none;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.post-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1);
+}
+.post-card h2 {
+    color: var(--primary-color);
+}
+.post-meta {
+    font-size: 0.9rem;
+    color: #6b7280;
+}
+.post {
+    background-color: white;
+    padding: 2rem;
+    border-radius: 8px;
+}
+.back-link {
+    display: inline-block;
+    margin-top: 2rem;
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: bold;
+}
+```
+
+**مرحله ۷: اجرای محلی سایت**
+به ترمینال خود بازگردید و سرور توسعه Eleventy را اجرا کنید.
+
+```bash
+npx @11ty/eleventy --serve
+```
+
+مرورگر وب خود را باز کرده و به `http://localhost:8080` بروید. باید وبلاگ جم‌استک زیبای خود را ببینید\!
+
+**مرحله ۸: استقرار در اینترنت**
+برای تکمیل جریان کاری جم‌استک، می‌توانید سایت خود را به صورت رایگان مستقر کنید.
+۱. یک مخزن جدید در **GitHub** ایجاد کرده و کد خود را به آن پوش کنید.
+۲. در **Netlify** یا **Vercel** ثبت‌نام کنید.
+۳. مخزن GitHub خود را به Netlify/Vercel متصل کنید. آن‌ها به طور خودکار تشخیص می‌دهند که این یک سایت Eleventy است، دستور ساخت را اجرا کرده و خروجی (پوشه `_site`) را در CDN جهانی خود مستقر می‌کنند.
+شما اکنون یک وب‌سایت زنده، توزیع‌شده در سطح جهانی و فوق‌العاده سریع دارید\!
+
+
+
+---
+
 
 ### **تحلیل مقایسه‌ای: جم‌استک در مقابل سایر معماری‌ها**
 
