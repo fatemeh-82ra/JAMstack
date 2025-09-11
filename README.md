@@ -521,13 +521,28 @@ npx @11ty/eleventy --serve
 
 مرورگر وب خود را باز کرده و به `http://localhost:8080` می‌رویم.
 
-**مرحله ۸: استقرار در اینترنت**
+**مرحله ۸: Deploying در اینترنت**
 برای تکمیل work flow JAMstack، می‌توانیم سایت خود را به صورت رایگان مستقر کنیم.
-۱. یک مخزن جدید در **GitHub** ایجاد کرده و کد خود را به آن push می‌کنیم.
-۲. در **Netlify** یا **Vercel** ثبت‌نام می‌کنیم.
-۳. مخزن GitHub خود را به Netlify/Vercel متصل می‌کنیم. آن‌ها به طور خودکار تشخیص می‌دهند که این یک سایت Eleventy است، دستور ساخت را اجرا کرده و خروجی (پوشه `_site`) را در CDN جهانی خود مستقر می‌کنند.
+1. یک مخزن جدید در **GitHub** ایجاد کرده و کد خود را به آن push می‌کنیم.
+2. در **Netlify** یا **Vercel** ثبت‌نام می‌کنیم.
+3. مخزن GitHub خود را به Netlify/Vercel متصل می‌کنیم. آن‌ها به طور خودکار تشخیص می‌دهند که این یک سایت Eleventy است، دستور ساخت را اجرا کرده و خروجی (پوشه `_site`) را در CDN جهانی خود مستقر می‌کنند.
+4. ادرس سایت: https://my-jamstack-blog-psi.vercel.app/
 
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/adf11e69-7545-4f3e-ba53-fdd6f36602ad" alt="Screenshot (2729)" width="600">
+</p>
 
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/af7a915c-729f-4dd8-bb51-4c52055bd787" alt="Screenshot (2724)" width="600">
+</p>
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/21b65d9c-dbc5-4e43-ade5-a79da67990da" alt="Screenshot (2725)" width="600">
+</p>
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/f1fbd2a3-4004-4bd1-8914-119d9b3142c8" alt="Screenshot (2726)" width="600">
+</p>
 
 
 ---
